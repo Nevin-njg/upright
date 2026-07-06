@@ -1,0 +1,403 @@
+/* Google Fonts Import for modern typography */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Default: Dark Theme (LeetCode style) */
+  --bg-main: #1a1a1a;
+  --bg-panel: #262626;
+  --bg-sidebar: #1e1e1e;
+  --bg-hover: #333333;
+  --bg-active: #3e3e3e;
+  
+  --border-color: #333333;
+  --border-color-hover: #4d4d4d;
+  
+  --text-primary: #eff1f6;
+  --text-secondary: #9ea0a6;
+  --text-muted: #666666;
+  
+  --color-easy: #00b8a3;    /* LeetCode Green - Good Posture */
+  --color-medium: #ffa116;  /* LeetCode Orange - Warning */
+  --color-hard: #ef4743;    /* LeetCode Red - Poor Posture */
+  --color-info: #3b82f6;    /* Blue for Info/Wellness */
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.5);
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+:root.light {
+  /* Light Theme */
+  --bg-main: #f5f6f7;
+  --bg-panel: #ffffff;
+  --bg-sidebar: #fafafa;
+  --bg-hover: #f0f0f0;
+  --bg-active: #e5e5e5;
+  
+  --border-color: #e5e5e5;
+  --border-color-hover: #d0d0d0;
+  
+  --text-primary: #262626;
+  --text-secondary: #737373;
+  --text-muted: #a3a3a3;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* Global Reset & Basic Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Scrollbars (LeetCode Style) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Typography & Utilities */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--color-easy);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: var(--font-sans);
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Animation utilities */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* LeetCode Utility Classes */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.badge-easy {
+  background-color: rgba(0, 184, 163, 0.15);
+  color: var(--color-easy);
+}
+
+.badge-medium {
+  background-color: rgba(255, 161, 22, 0.15);
+  color: var(--color-medium);
+}
+
+.badge-hard {
+  background-color: rgba(239, 71, 67, 0.15);
+  color: var(--color-hard);
+}
+
+.badge-info {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: var(--color-info);
+}
+
+/* Panel Layout Styles */
+.lc-container {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  height: calc(100vh - 56px); /* Subtract Topbar height */
+  overflow: hidden;
+}
+
+.lc-sidebar {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.lc-content {
+  overflow-y: auto;
+  padding: 24px;
+  background-color: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.lc-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.lc-card:hover {
+  border-color: var(--border-color-hover);
+}
+
+.lc-table-container {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--bg-panel);
+  box-shadow: var(--shadow-sm);
+}
+
+.lc-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.lc-table th {
+  background-color: var(--bg-sidebar);
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.lc-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.lc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lc-table tbody tr:hover {
+  background-color: var(--bg-hover);
+}
+
+.lc-table tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+.light .lc-table tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.01);
+}
+
+/* LeetCode Custom Inputs & Buttons */
+.lc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.lc-btn-primary {
+  background-color: var(--color-easy);
+  color: #ffffff;
+}
+
+.lc-btn-primary:hover {
+  background-color: #009c8a;
+}
+
+.lc-btn-primary:disabled {
+  background-color: var(--border-color);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.lc-btn-secondary {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.lc-btn-secondary:hover {
+  background-color: var(--bg-active);
+  border-color: var(--border-color-hover);
+}
+
+.lc-btn-orange {
+  background-color: var(--color-medium);
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.lc-btn-orange:hover {
+  background-color: #e58d0d;
+}
+
+.lc-btn-danger {
+  background-color: var(--color-hard);
+  color: #ffffff;
+}
+
+.lc-btn-danger:hover {
+  background-color: #d63632;
+}
+
+.lc-input {
+  background-color: var(--bg-hover);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+  font-family: var(--font-sans);
+}
+
+.lc-input:focus {
+  border-color: var(--color-easy);
+}
+
+.lc-select {
+  background-color: var(--bg-hover);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.lc-select:focus {
+  border-color: var(--color-easy);
+}
+
+.lc-toggle-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.lc-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 22px;
+}
+
+.lc-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.lc-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-hover);
+  border: 1px solid var(--border-color);
+  transition: .2s;
+  border-radius: 22px;
+}
+
+.lc-slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--text-secondary);
+  transition: .2s;
+  border-radius: 50%;
+}
+
+input:checked + .lc-slider {
+  background-color: var(--color-easy);
+  border-color: var(--color-easy);
+}
+
+input:checked + .lc-slider:before {
+  transform: translateX(22px);
+  background-color: white;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
